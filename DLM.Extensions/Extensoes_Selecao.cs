@@ -386,17 +386,17 @@ namespace Conexoes
             if (view.SelectedItem == null)
                 return;
 
-            // Rola atÃ© o item
+            // Rola até o item
             view.ScrollIntoView(view.SelectedItem);
             view.UpdateLayout();
 
-            // ObtÃ©m o container visual do item
+            // Obtém o container visual do item
             var item = view.ItemContainerGenerator.ContainerFromItem(view.SelectedItem) as ListViewItem;
 
             if (item != null)
             {
-                item.Focus();           // DÃ¡ foco no item
-                item.IsSelected = true; // Garante seleÃ§Ã£o
+                item.Focus();           // Dá foco no item
+                item.IsSelected = true; // Garante seleção
             }
         }
 
