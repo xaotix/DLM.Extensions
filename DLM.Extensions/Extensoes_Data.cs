@@ -9,6 +9,14 @@ namespace Conexoes
 {
     public static class Extensoes_Data
     {
+        public static string ToString(this DateTime? data, string formato = "dd/MM/yyyy")
+        {
+            if (data != null)
+            {
+                return data.Value.ToString(formato);
+            }
+            return "";
+        }
         public static DateTime? Ask(this DateTime selecao, DateTime? min = null, DateTime? max = null, string Titulo = "Selecione")
         {
             return ((DateTime?)selecao).Ask(min, max, Titulo);
