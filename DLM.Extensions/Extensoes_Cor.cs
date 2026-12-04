@@ -60,7 +60,7 @@ namespace Conexoes
         }
         public static string ToHex(this SolidColorBrush color)
         {
-            return $"#{color.Color.A:X2}{color.Color.R:X2}{color.Color.G:X2}{color.Color.B:X2}";
+            return $"#{color.Color.A.ToString("X2")}{color.Color.R.ToString("X2")}{color.Color.G.ToString("X2")}{color.Color.B.ToString("X2")}";
         }
         public static SolidColorBrush ToBrush(this System.Drawing.Color Color)
         {

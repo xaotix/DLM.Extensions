@@ -241,7 +241,7 @@ namespace Conexoes
                 retorno.AppendLine($"{indent}Origem:     {ex.Source}");
 
             // Codigo HResult (Win32 / COM / HRESULT)
-            retorno.AppendLine($"{indent}HResult:    0x{ex.HResult:X8} ({ex.HResult})");
+            retorno.AppendLine($"{indent}HResult:    0x{ex.HResult.ToString("X8")} ({ex.HResult})");
 
             // Link de ajuda, se disponivel
             if (ex.HelpLink.NotNullOrEmpty())
