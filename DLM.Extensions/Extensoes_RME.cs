@@ -154,6 +154,12 @@ namespace Conexoes
             }
 
 
+            //MACROS EXTERNAS (ex.: Aberturas de Portão - DLM.Portao) => RME/RMA/Report próprios
+            foreach (var macro in objetos.OfType<DLM.macros.IMacroRM>())
+            {
+                retorno.AddRange(macro.GetPecasRM());
+            }
+
             var txt_macro_corrente = "[MACRO CORRENTE]";
             var txt_macro_tirante = "[MACRO TIRANTES]";
             var txt_macro_ctv2 = "[MACRO CTV2]";
