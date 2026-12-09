@@ -1,4 +1,4 @@
-Ôªøusing DLM.encoder;
+using DLM.encoder;
 using DLM.encoder.RTF.Tokens;
 using DLM.vars;
 using DLM.WPF;
@@ -33,7 +33,7 @@ namespace Conexoes
             return result;
         }
 
-        public static bool Pergunta(this string message, int tempo = 15, string msg_ok = "Sim", string msg_nao_ok = "N√£o", string title = "Confirme")
+        public static bool Pergunta(this string message, int tempo = 15, string msg_ok = "Sim", string msg_nao_ok = "N„o", string title = "Confirme")
         {
             var mm = new Janela_Timer_Sim_Nao(title, message, tempo, msg_ok, msg_nao_ok);
             var status = mm.ShowDialog();
@@ -107,9 +107,11 @@ namespace Conexoes
             }
             Conexoes.Utilz.WaitClose();
             var desc = $"{descricao} [{propertyName}]";
-            var texto = $"{desc}\n{ex.GetTexto()}";
-            DLM.log.Log(texto, logfile, propertyName);
-            texto.JanelaErro(desc);
+            var innerEx = ex?.ExceptionObject as Exception;
+            var item = ErroReportDB.Capturar(innerEx, desc, propertyName, null, logfile);
+            if (innerEx == null) { item.Mensagem = ex.GetTexto(); }
+            DLM.log.Log(item.FormatarRelatorioCompleto(), logfile, propertyName);
+            JanelaErroReport.Exibir(item);
         }
         public static void Alerta(this Exception ex, string descricao = "", [CallerMemberName] String propertyName = "", string logfile = null)
         {
@@ -118,10 +120,9 @@ namespace Conexoes
                 propertyName = "Erro";
             }
             Conexoes.Utilz.WaitClose();
-            var desc = $"{descricao}";
-            var texto = $"{desc}\n{propertyName}\n{ex.GetTexto()}";
-            DLM.log.Log(texto, logfile, propertyName);
-            texto.JanelaErro(desc);
+            var item = ErroReportDB.Capturar(ex, descricao, propertyName, null, logfile);
+            DLM.log.Log(item.FormatarRelatorioCompleto(), logfile, propertyName);
+            JanelaErroReport.Exibir(item);
         }
         private static void JanelaErro(this string texto, string titulo)
         {
@@ -184,29 +185,29 @@ namespace Conexoes
 
             var retorno = new System.Text.StringBuilder();
 
-            // Reutiliza a sua extens√£o NotNullOrEmpty() se existir, ou usa string.IsNullOrEmpty
+            // Reutiliza a sua extens„o NotNullOrEmpty() se existir, ou usa string.IsNullOrEmpty
             if (!string.IsNullOrEmpty(adicional))
                 retorno.AppendLine(adicional).AppendLine();
 
-            // Informa√ß√µes exclusivas do UnhandledExceptionEventArgs
-            retorno.AppendLine("=== EXCE√á√ÉO N√ÉO TRATADA (Unhandled Exception) ===");
+            // InformaÁıes exclusivas do UnhandledExceptionEventArgs
+            retorno.AppendLine("=== EXCE«√O N√O TRATADA (Unhandled Exception) ===");
             retorno.AppendLine($"Runtime Terminating: {args.IsTerminating}");
             retorno.AppendLine("=================================================");
 
             if (args.ExceptionObject is Exception ex)
             {
-                // Chama o seu m√©todo de extens√£o GetTexto(this Exception ex)
+                // Chama o seu mÈtodo de extens„o GetTexto(this Exception ex)
                 retorno.Append(ex.GetTexto());
             }
             else if (args.ExceptionObject != null)
             {
-                // Tratamento de fallback para objetos lan√ßados que n√£o herdam de System.Exception (raro, mas poss√≠vel em C++/CLI)
+                // Tratamento de fallback para objetos lanÁados que n„o herdam de System.Exception (raro, mas possÌvel em C++/CLI)
                 retorno.AppendLine("Tipo de Objeto: " + args.ExceptionObject.GetType().FullName);
                 retorno.AppendLine("Detalhes: " + args.ExceptionObject.ToString());
             }
             else
             {
-                retorno.AppendLine("ExceptionObject √© nulo.");
+                retorno.AppendLine("ExceptionObject È nulo.");
             }
 
             return retorno.ToString();
